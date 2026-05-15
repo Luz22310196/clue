@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Unidad de Análisis Conductual</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- MENÚ -->
+<div id="menu">
+  <h1>UNIDAD DE ANÁLISIS CONDUCTUAL</h1>
+  <button onclick="iniciarCaso()">Iniciar Caso</button>
+</div>
+
+<!-- SALA PRINCIPAL -->
+<div id="principal" style="display:none">
+  <h2 id="tituloCaso"></h2>
+
+  <button onclick="abrirInterrogatorio()">Sala de Interrogatorio</button>
+  <button onclick="abrirEvidencia()">Revisar Evidencia</button>
+  <button onclick="abrirAcusacion()">Emitir Orden</button>
+</div>
+
+<!-- INTERROGATORIO -->
+<div id="interrogatorio" style="display:none">
+  <h2>SALA DE INTERROGATORIO</h2>
+
+  <select id="selectorSospechoso" onchange="mostrarFoto()"></select>
+  <br><br>
+  <img id="fotoSospechoso">
+  <br><br>
+  <button onclick="preguntar()">Interrogar</button>
+
+  <div id="respuestaInterrogatorio"></div>
+
+  <button onclick="volverPrincipal()">Volver</button>
+</div>
+
+<!-- EVIDENCIA -->
+<div id="evidencia" style="display:none">
+  <h2>ARCHIVOS CLASIFICADOS</h2>
+
+  <div id="lugares"></div>
+  <div id="armas"></div>
+
+  <button onclick="volverPrincipal()">Volver</button>
+</div>
+
+<!-- ACUSACIÓN -->
+<div id="acusacion" style="display:none">
+  <h2>Orden de Arresto</h2>
+
+  <select id="acusado"></select>
+  <select id="armaFinal"></select>
+  <select id="lugarFinal"></select>
+
+  <br><br>
+  <button onclick="acusar()">Confirmar</button>
+
+  <h2 id="resultado"></h2>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
